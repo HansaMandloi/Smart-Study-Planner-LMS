@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .sidebar{
+            height:100vh;
+            background:#343a40;
+            color:white;
+            padding:20px;
+        }
+
+        .sidebar h3{
+            margin-bottom:30px;
+        }
+
+        .sidebar a{
+            color:white;
+            text-decoration:none;
+            display:block;
+            margin:15px 0;
+            font-size:16px;
+        }
+
+        .sidebar a:hover{
+            color:#0d6efd;
+        }
+
+        .card-box{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .table-box{
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- Sidebar -->
+
+        <div class="col-md-3 sidebar">
+
+            <h3>📚 Smart Study Planner</h3>
+
+            <p>Welcome, {{ user }}</p>
+
+            <hr>
+
+            <a href="/dashboard">🏠 Dashboard</a>
+
+            <a href="/courses">📚 Manage Courses</a>
+
+            <a href="/add_course">➕ Add Course</a>
+
+            <a href="/logout">🚪 Logout</a>
+
+        </div>
+
+        <!-- Main Content -->
+
+        <div class="col-md-9 p-4">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p class="text-muted">
+                        Manage your courses and track your learning progress.
+                    </p>
+                </div>
+
+                <a href="/add_course" class="btn btn-primary">
+                    + Add Course
+                </a>
+
+            </div>
+
+            <!-- Cards -->
+
+            <div class="row mt-4">
+
+                <div class="col-md-4">
+
+                    <div class="card-box">
+
+                        <h6 class="text-muted">
+                            Total Courses
+                        </h6>
+
+                        <h2>
+                            {{ total_courses }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card-box">
+
+                        <h6 class="text-muted">
+                            Total Instructors
+                        </h6>
+
+                        <h2>
+                            {{ total_instructors }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card-box">
+
+                        <h6 class="text-muted">
+                            Account Status
+                        </h6>
+
+                        <h2>
+                            Active
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Recent Courses -->
+
+            <div class="table-box mt-5">
+
+                <h4>Recent Courses</h4>
+
+                <table class="table table-hover mt-3">
+
+                    <thead>
+
+                        <tr>
+                            <th>Course</th>
+                            <th>Instructor</th>
+                            <th>Duration</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for course in recent_courses %}
+
+                        <tr>
+
+                            <td>{{ course.course_name }}</td>
+
+                            <td>{{ course.instructor }}</td>
+
+                            <td>{{ course.duration }}</td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
